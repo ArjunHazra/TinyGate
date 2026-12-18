@@ -47,5 +47,7 @@ public class JwtAuthFilter extends OncePerRequestFilter {
         catch (Exception e) {
             e.printStackTrace();
         }
+
+        filterChain.doFilter(request, response);
     }
 }

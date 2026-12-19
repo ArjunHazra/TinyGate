@@ -33,7 +33,7 @@ public class UserDeatilsImpl implements UserDetails {
     }
 
     public static UserDeatilsImpl build(User user){
-        GrantedAuthority authority=new SimpleGrantedAuthority(user.getRole());
+        GrantedAuthority authority=new SimpleGrantedAuthority(user.getRole().toString());
         return new UserDeatilsImpl(user.getId(), user.getUsername(), user.getEmail(), user.getPassword(), Collections.singletonList(authority));
     }
     @Override

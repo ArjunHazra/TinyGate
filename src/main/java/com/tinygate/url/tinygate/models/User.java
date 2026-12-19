@@ -5,6 +5,8 @@ import lombok.Data;
 import org.hibernate.annotations.AnyDiscriminatorImplicitValues;
 import org.springframework.stereotype.Component;
 
+import java.util.Set;
+
 @Entity
 @Data
 @Table(name = "users")
@@ -16,5 +18,5 @@ public class User {
     private String email;
     private String username;
     private String password;
-    private String role;
+    private Set<String> role;
 }

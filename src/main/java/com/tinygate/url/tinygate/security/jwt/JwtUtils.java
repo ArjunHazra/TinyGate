@@ -1,7 +1,7 @@
 package com.tinygate.url.tinygate.security.jwt;
 
 
-import com.tinygate.url.tinygate.services.UserDeatilsImpl;
+import com.tinygate.url.tinygate.services.UserDetailsImpl;
 import io.jsonwebtoken.JwtException;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.io.Decoders;
@@ -32,7 +32,7 @@ public class JwtUtils {
         return null;
     }
 
-    public String generateToken(UserDeatilsImpl userDetails)
+    public String generateToken(UserDetailsImpl userDetails)
     {
         String username=userDetails.getUsername();
         String roles=userDetails.getAuthorities().stream()

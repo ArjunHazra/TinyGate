@@ -14,7 +14,7 @@ import java.util.Collections;
 
 @Data
 @NoArgsConstructor
-public class UserDeatilsImpl implements UserDetails {
+public class UserDetailsImpl implements UserDetails {
 
     private static final long serialVersionUID = 1L;
     private Long id;
@@ -24,7 +24,7 @@ public class UserDeatilsImpl implements UserDetails {
 
     private Collection<? extends GrantedAuthority> authorities;
 
-    public UserDeatilsImpl(Long id, String username, String email, String password, Collection<? extends GrantedAuthority> authorities) {
+    public UserDetailsImpl(Long id, String username, String email, String password, Collection<? extends GrantedAuthority> authorities) {
         this.id = id;
         this.username = username;
         this.email = email;
@@ -32,9 +32,9 @@ public class UserDeatilsImpl implements UserDetails {
         this.authorities = authorities;
     }
 
-    public static UserDeatilsImpl build(User user){
+    public static UserDetailsImpl build(User user){
         GrantedAuthority authority=new SimpleGrantedAuthority(user.getRole().toString());
-        return new UserDeatilsImpl(user.getId(), user.getUsername(), user.getEmail(), user.getPassword(), Collections.singletonList(authority));
+        return new UserDetailsImpl(user.getId(), user.getUsername(), user.getEmail(), user.getPassword(), Collections.singletonList(authority));
     }
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
